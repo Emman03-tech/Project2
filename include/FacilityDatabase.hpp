@@ -51,6 +51,15 @@ class FacilityDatabase
     // Searches for a facility using the custom hash table
     void searchByID(const std::string& id) const;
 
+    // Searches for facilities by their whole name 
+    void searchByName(const std::string& name) const;
+
+    // Searches for facilities by their category
+    void searchByCategory(const std::string& category) const;
+
+    // Display the facility category report
+    void displayCategoryReport() const;
+
     // prints the file loading and hash table statistics
     void displayLoadSummary(const std::string& filename) const;
 };

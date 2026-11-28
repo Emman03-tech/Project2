@@ -46,20 +46,25 @@ statistics, and find reachable buildings using BFS. Other features...
 
 -- FacilityDatabase.cpp : Stores facility records containing an ID, facility name, building name,
 and category. Responsible for validating facility records, displaying facilities and searching by 
-facility ID.
+facility ID. Implements linear search to allow users to search for facilities by their complete 
+name or category. Also generates a facility category report that groups facilities by category, calculates
+the number of facilities in each category, and displays their percentages to one decimal place. 
 
 -- HashTable.cpp : Uses facility ID as keys and facility positions as values. Uses custom hash strings
-function and seperate chaining with buckets to handle collisions. 
+function and seperate chaining with buckets to handle collisions. Hash function uses the formula : hash = (hash * 31 + character) % capacity
+Seperate chaining allows multiple facility records to be stored in the same bucket. A collision is counted
+when a new facility ID is successfully inserted into a bucket that already contains an entry.
 
 -- CampusGraph.cpp : Campus Graph represents buildings as vertices and direct walkways as 
 undirected edges. Displays building connectiosn, calculating graph counts and degrees, and
-using Breadth First Search (BFS).
+using Breadth First Search (BFS). The campus graph uses an adjancency list to store neighboring buildings.
+
 
 -- DepartmentTree.cpp : The tree represents the academic department hierarchy using a General
 tree. Includes adding departments, searching for departments, displaying the hierarchy and performing
 preorder traversal.
 
-How to run it:
+
 Input Files:
 
 -- buildings.txt   : Contains the names of campus buildings.
@@ -76,7 +81,7 @@ Compiling and Running the Program:
 g++ -std=c++17 -Wall -Wextra -Iinclude src/*.cpp -o campus
 
 Then:
- ./campus Data
+ ./campus data
 
 Optional Data Directory:
 -- By default, the program reads data from the data/ folder.
@@ -88,6 +93,26 @@ command-line argument for testing purposes.
 
 -- This allows the program to run using another set of input
 files without changing the source code.
+
+
+Final Menu Options:
+
+
+1. View all facilities
+2. Search facility by ID
+3. View campus graph
+4. Display graph counts and degrees
+5. Find reachable buildings (BFS)
+6. Add department
+7. Search department
+8. Display department hierarchy
+9. Run preorder traversal
+10. Search facility by name
+11. Search facility by category
+12. Facility Category Report
+18. Exit 
+
+
 
 
 GitHub Repository Link: https://github.com/Emman03-tech/Project2.git

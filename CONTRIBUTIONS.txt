@@ -9,7 +9,18 @@ Member A: Emmanuel Ramirez
 -> Facility ID Search
 -> ReadMe File
 -> Category Search and Report
--> Tested menu 1,2 
+-> Search by facility name using linear search
+-> Facility category using linear search
+-> Facility category reporting using vectors to group categories & calculate facility records
+-> Tested menu 1,2,10,11,12
+
+
+-- In this project, I developed the facility database, implemented a custom hash table using seperate chaining,
+and expanded the system to support facility name searches, category searches, and category reporting. I learned and understood more 
+on how different data structures and searching algorithms can be used to manage information. I reviewed both Semeres & Eli's 
+modules to better understand how the modules interact differently within the system. One issue I encounteres 
+that was conflicting was when adding the new meu options during the FINAL, to meet the requirements. Just going into more
+depth and giving more options on how to organize data. Project elped improve my programmin and debugging skills with Github. 
 
 Member B: Semere Yohannes
 

@@ -216,7 +216,10 @@ int main(int argc, char *argv[])
         cout << "7. Search department" << endl;
         cout << "8. Display department hierarchy" << endl;
         cout << "9. Run preorder traversal" << endl;
-        cout << "10. Exit" << endl;
+        cout << "10. Search facility by name" << endl;
+        cout << "11. Search facility by category" << endl;
+        cout << "12. Facility Category Report" << endl;
+        cout << "18. Exit" << endl;
 
         string choice;
 
@@ -229,7 +232,7 @@ int main(int argc, char *argv[])
         }
 
         // Exit the program
-        if (choice == "10" || choice == "0")
+        if (choice == "18" || choice == "0")
         {
             cout << "Exiting program..." << endl;
             break;
@@ -289,7 +292,34 @@ int main(int argc, char *argv[])
 
             facilityDB.searchByID(facilityID);
         }
+        else if (choice == "10")
+        {
+            string name;
 
+            cout << "Enter facility name: ";
+            getline(cin, name);
+
+            facilityDB.searchByName(name);
+        }
+        else if (choice == "11")
+        {
+            string category;
+
+            cout << "Enter facility category: ";
+            getline(cin, category);
+
+            facilityDB.searchByCategory(category);
+        }
+        else if (choice == "12")
+        {
+            facilityDB.displayCategoryReport();
+        }
+        else if (choice == "8" || choice == "13" ||
+         choice == "14" || choice == "15" ||
+         choice == "17")
+        {
+            cout << "These options not done" << endl;
+        }
 
 
         

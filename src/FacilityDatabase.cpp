@@ -6,6 +6,7 @@
 #include <fstream>
 #include <sstream>
 #include <cctype>
+#include <iomanip>
 
 using namespace std;
 
@@ -237,6 +238,139 @@ void FacilityDatabase::searchByID(const string& id) const
          << "Building: " << facility.building << '\n'
          << "Category: " << facility.category << endl;
 }
+
+// Searches for facilities by their whole name 
+void FacilityDatabase::searchByName(const string& name) const
+{
+    string normalizedName = toUpper(trim(name));
+    int matchCount = 0;
+
+    if (normalizedName.empty())
+    {
+        cout << "Error: Facility name cannot be empty." << endl;
+        return;
+    }
+
+    for (const Facility& facility : facilities)
+    {
+        // Compare facility names, ignoring grammar and whitespace
+        if (toUpper(trim(facility.name)) == normalizedName)
+        {
+            cout << facility.id << " | "
+                 << facility.name << " | "
+                 << facility.building << " | "
+                 << facility.category << endl;
+                 
+            matchCount++;
+        }
+    }
+    if (matchCount == 0)
+    {
+        cout << "No matching facilities found" << endl;
+    }
+
+    cout << "Total matches: " << matchCount << endl;
+}
+
+// Searches for facilities by their category
+void FacilityDatabase::searchByCategory(const string& category) const
+{
+    string normalizedCategory = toUpper(trim(category));
+    int matchCount = 0;
+
+    if (normalizedCategory.empty())
+    {
+        cout << "Error: Facility category cannot be empty" << endl;
+        return;
+    }
+    for (const Facility& facility : facilities)
+    {
+        // compare categories
+        if (toUpper(trim(facility.category)) == normalizedCategory)
+        {
+            cout << facility.id << " | "
+                 << facility.name << " | "
+                 << facility.building << " | "
+                 << facility.category << endl;
+
+            matchCount++;
+        }
+    }
+
+    if (matchCount == 0)
+    {
+        cout << " No matching facilities found" << endl;
+    }
+    cout << "Total matches: " << matchCount << endl;
+}
+
+// Displays the count and percentage of each facility category
+void FacilityDatabase::displayCategoryReport() const
+{
+    if(facilities.empty())
+    {
+        cout << "No facilities are available" << endl;
+        cout << "Total facilities: 0" << endl;
+        return;
+    }
+
+    vector<string> categoryNames;
+    vector<int> categoryCounts;
+
+    int totalFacilities = facilities.size();
+
+    // groups facilites by category
+    for (const Facility& facility: facilities)
+    {
+        bool found = false;
+
+        for (size_t i = 0; i < categoryNames.size(); i++)
+        {
+            // compare categories
+            if (toUpper(categoryNames[i]) == toUpper(facility.category))
+            {
+                categoryCounts[i]++;
+                found = true;
+                break;
+            }
+        }
+        // Add a new category if it does not already exist
+        if (!found)
+        {
+            categoryNames.push_back(facility.category);
+            categoryCounts.push_back(1);
+        }
+    }
+
+    // Display category report
+    cout << "\nFacility Category Report" << endl;
+
+    cout << left << setw(30) << "Category"
+         << setw(10) << "Count"
+         << "Percentage" << endl;
+
+    // Calculate and display percentages
+    for (size_t i = 0; i < categoryNames.size(); i++)
+    {
+        double percentage =
+            (static_cast<double>(CategoryCounts[i]) / totalFacilities) * 100.0;
+
+        cout << left << setw(30) << categoryNames[i]
+             << setw(10) << categoryCounts[i]
+             << fixed << setprecision(1) << percentage
+             << "%" << endl;
+    }
+
+    // Display total
+    cout << left << setw(30) << "Total"
+         << setw(10) << totalFacilities
+         << "100.0%" << endl;
+
+    // reset output formatting
+    cout << defaultfloat << setprecision(6) << right;
+}
+
+
 
 // Displays the required loading statistics
 void FacilityDatabase::displayLoadSummary

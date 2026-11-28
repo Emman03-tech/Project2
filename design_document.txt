@@ -17,6 +17,16 @@ organized and make components easier to develop and test
  -- When loading, program checks for missing fields, invalid ID's, unknown building,
  and duplicate facility ID's. Invalid records are rejected and accepted records are 
  stored. 
+ -- The facility databse implements linear search to locate facilities by their complete name or category. 
+ User input is normalized removing whitespace and not being case sensitive. Each search iterates
+ through the facility vector, compares the appropriate field, displays all matching records in their original file order,
+ and calculates the total number of matches. Linear search was selected because multiple facilities may share the same name
+ or category. Time Complexity: O(n), where n represents the number of accepted facilities. 
+ -- The facility category report uses two vectors to store category names and their corresponding facility counts. Both vectors use the same
+ index to associate each category with its counts. Function iterates through all accepted facilities and compares each category against 
+ previously identified categories.  
+
+
 
  // HashTable.hpp and HashTable.cpp //
  -- The custom hash table uses facility ID's as keys and positions in the facility
