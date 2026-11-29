@@ -29,11 +29,19 @@ Member B: Semere Yohannes
 -> Building and connection validation (duplicate, unknown, and self-connections)
 -> Graph display, building degrees, and connection statistics
 -> Breadth-First Search (BFS) for reachable buildings and distances
+-> Shortest path using BFS and a parent vector to reconstruct routes
+-> Graph connectivity report (highest degree, isolated buildings, and connected components)
 -> File Loading (FileLoading.hpp, FileLoading.cpp)
--> Shared main.cpp and menu implementation
+-> Shared main.cpp and Final menu integration
 -> Data file loading and accepted/rejected record summaries
 -> Shared Design Document and README contributions
--> Tested menu 3,4,5. No problem
+-> Debugged duplicate facility loading summary and corrected Final menu exit option
+-> Tested graph display, statistics, and BFS, along with reviewing teammates' Final menu features
+-- In this project, I developed the campus graph using adjacency lists and implemented BFS for reachability and shortest-path navigation, along with the graph connectivity report. 
+As the group leader, I also worked on the shared file-loading system, main menu, and integration of the different modules.
+I reviewed Emmanuel's Facility Database and Eli's Department Tree to understand how their functions connected to the main program. 
+One bug I found during integration was that the facility loading summary printed twice, which I fixed by removing the extra function call in main.cpp. 
+This project helped me improve my understanding of graph algorithms, modular programming, debugging, and working with GitHub as a team.
 
 
 

@@ -44,7 +44,8 @@ organized and make components easier to develop and test
  
 
  // CampusGraph.hpp & CampusGraph.cpp //
- -- The Campus Graph stores campus buildings and their connections using an
+
+-- The Campus Graph stores campus buildings and their connections using an
 adjacency list. Each building contains a name and a vector of neighboring
 building indexes. Buildings are stored in their original file order,
 and connections are stored in the order they are accepted.
@@ -62,10 +63,24 @@ from a starting building. BFS uses a queue, a visited vector, and a
 distance vector. Buildings are marked as visited when added to the queue.
 The program displays reachable buildings in BFS order, their distances,
 and the total number of reachable buildings.
+-- The graph is undirected and unweighted, meaning connections work in both directions and each connection counts as one step. 
+An adjacency list was chosen because it can grow dynamically without fixed-size arrays and preserves the order in which building connections are added.
+
+-- For the Final, the shortest path function uses BFS to find a route with the fewest connections between two buildings. 
+It uses a queue, a visited vector, and a parent vector to remember which building led to each discovered building. 
+Once the destination is reached, the program traces the parent indexes backward and reverses the path to display it from start to destination. 
+The function also handles unknown buildings, starting and ending at the same building, and situations where no path exists. 
+If two shortest paths have the same number of connections, the order of the neighbors determines which path is selected.
+
+-- The graph connectivity report calculates total buildings, total connections, the highest degree, buildings tied for the highest degree, and isolated buildings. 
+To count connected components, the program uses BFS to explore each group of connected buildings. Every time an unvisited building is found, a new BFS begins and the component count increases by one. 
+This allows the program to identify separate groups of buildings, including isolated buildings. 
+The report also handles an empty graph and displays None when there are no isolated buildings.
 
 
 
 // FileLoading.hpp & FileLoading.cpp // 
+
 -- The FileLoading module handles reading records from the four campus
 data files: buildings.txt, connections.txt, facilities.txt, and
 departments.txt. It uses ifstream and getline() to read each file
@@ -108,6 +123,7 @@ files from a different data directory for testing purposes.
 If no directory is provided, the program uses data/ by default.
 
 // DepartmentTree.hpp & DepartmentTree.cpp // 
+
 -- The DepartmentTree is a general tree used to organize university 
 departments and their relationships. Each DepartmentNode stores four 
 things: the department name, a pointer to its parent, a vector of 
