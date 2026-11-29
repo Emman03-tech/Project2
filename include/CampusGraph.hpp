@@ -45,5 +45,11 @@ public:
     // Use BFS to display reachable buildings and their distances
     void displayReachableBuildings(const std::string& startName) const;
 
+    // Find the shortest path between two buildings using BFS and display the path and distance
+    void displayShortestPath(const std::string& startName, const std::string& endName) const;
+
+    // Display campus graph connectivity statistics
+    void displayConnectivityReport() const;
+
 
 };

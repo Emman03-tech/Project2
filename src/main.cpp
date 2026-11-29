@@ -133,7 +133,9 @@ int main(int argc, char *argv[])
 
     // Load and validate the facility records
     facilityDB.loadFromFile(dataDir + "/facilities.txt", validBuildings);
-    facilityDB.displayLoadSummary("facilities.txt");
+
+
+    // Dont need facilityDB.displayLoadSummary("facilities.txt");
 
 
     // Create a department tree object
@@ -224,7 +226,7 @@ int main(int argc, char *argv[])
         cout << "15. Department statistics" << endl;
         cout << "16. Facility category report" << endl;
         cout << "17. Graph connectivity report" << endl;
-        cout << "0. Exit" << endl;
+        cout << "18. Exit" << endl;
 
         string choice;
 
@@ -237,7 +239,7 @@ int main(int argc, char *argv[])
         }
 
         // Exit the program
-        if (choice == "0")
+        if (choice == "18" || choice == "0")
         {
             cout << "Exiting program..." << endl;
             break;
@@ -319,9 +321,48 @@ int main(int argc, char *argv[])
         {
             facilityDB.displayCategoryReport();
         }
-        else if (choice == "8" || choice == "17")
+
+        // Find the shortest path between two buildings using BFS
+        else if (choice == "8")
         {
-            cout << "These options not done" << endl;
+            string startBuilding, endBuilding;
+
+            // Ask the user for the starting building
+            cout << "\nEnter the starting building: ";
+            if (!getline(cin, startBuilding))
+            {
+                break;
+            }
+
+            // Reject an empty starting building name
+            if (trim(startBuilding).empty())
+            {
+                cout << "Error: Starting building name cannot be empty." << endl;
+                continue;
+            }
+
+            // Ask the user for the destination building
+            cout << "Enter the destination building: ";
+            if (!getline(cin, endBuilding))
+            {
+                break;
+            }
+
+            // Reject an empty destination building name
+            if (trim(endBuilding).empty())
+            {
+                cout << "Error: Destination building name cannot be empty." << endl;
+                continue;
+            }
+
+            // Display the shortest path between the two buildings using BFS
+            Graph.displayShortestPath(startBuilding, endBuilding);
+        }
+
+        
+        else if (choice == "17")
+        {
+            Graph.displayConnectivityReport();
         }
 
 
