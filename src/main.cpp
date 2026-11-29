@@ -205,21 +205,26 @@ int main(int argc, char *argv[])
     while (true)
     {
 
-        // Display the Milestone 1 menu
+        // Display the Final menu
         cout << "\n========== CAMPUS NAVIGATION SYSTEM ==========" << endl;
         cout << "1. View all facilities" << endl;
         cout << "2. Search facility by ID" << endl;
-        cout << "3. View campus graph" << endl;
-        cout << "4. Display graph counts and degrees" << endl;
-        cout << "5. Find reachable buildings (BFS)" << endl;
-        cout << "6. Add department" << endl;
-        cout << "7. Search department" << endl;
-        cout << "8. Display department hierarchy" << endl;
-        cout << "9. Run preorder traversal" << endl;
-        cout << "10. Search facility by name" << endl;
-        cout << "11. Search facility by category" << endl;
-        cout << "12. Facility Category Report" << endl;
-        cout << "18. Exit" << endl;
+        cout << "3. Search facility by name" << endl;
+        cout << "4. Search facility by category" << endl;
+        cout << "5. View campus graph" << endl;
+        cout << "6. Display graph counts and degrees" << endl;
+        cout << "7. Find reachable buildings (BFS)" << endl;
+        cout << "8. Find shortest path (BFS)" << endl;
+        cout << "9. Add department" << endl;
+        cout << "10. Search department" << endl;
+        cout << "11. Display department hierarchy" << endl;
+        cout << "12. Run preorder traversal" << endl;
+        cout << "13. Run postorder traversal" << endl;
+        cout << "14. Run level-order traversal" << endl;
+        cout << "15. Department statistics" << endl;
+        cout << "16. Facility category report" << endl;
+        cout << "17. Graph connectivity report" << endl;
+        cout << "0. Exit" << endl;
 
         string choice;
 
@@ -232,28 +237,28 @@ int main(int argc, char *argv[])
         }
 
         // Exit the program
-        if (choice == "18" || choice == "0")
+        if (choice == "0")
         {
             cout << "Exiting program..." << endl;
             break;
         }
 
         // Display the campus graph and its connections
-        else if (choice == "3")
+        else if (choice == "5")
         {
             cout << "\nCampus Graph:" << endl;
             Graph.displayGraph();
         }
 
         // Display the graph statistics
-        else if (choice == "4")
+        else if (choice == "6")
         {
             cout << "\nCampus Graph Statistics:" << endl;
             Graph.displayGraphStats();
         }
 
         // Find reachable buildings using BFS
-        else if (choice == "5")
+        else if (choice == "7")
         {
             string startBuilding;
 
@@ -292,7 +297,7 @@ int main(int argc, char *argv[])
 
             facilityDB.searchByID(facilityID);
         }
-        else if (choice == "10")
+        else if (choice == "3")
         {
             string name;
 
@@ -301,7 +306,7 @@ int main(int argc, char *argv[])
 
             facilityDB.searchByName(name);
         }
-        else if (choice == "11")
+        else if (choice == "4")
         {
             string category;
 
@@ -310,13 +315,11 @@ int main(int argc, char *argv[])
 
             facilityDB.searchByCategory(category);
         }
-        else if (choice == "12")
+        else if (choice == "16")
         {
             facilityDB.displayCategoryReport();
         }
-        else if (choice == "8" || choice == "13" ||
-         choice == "14" || choice == "15" ||
-         choice == "17")
+        else if (choice == "8" || choice == "17")
         {
             cout << "These options not done" << endl;
         }
@@ -324,7 +327,7 @@ int main(int argc, char *argv[])
 
         
 // Add a new department
-else if (choice == "6") {
+else if (choice == "9") {
     string departmentName;
     string parentName = "NONE";
     string errorMessage;
@@ -371,7 +374,7 @@ else if (choice == "6") {
 
 
     // Search for a department
-    else if (choice == "7") {
+    else if (choice == "10") {
         string departmentName;
 
         cout << "Enter department name: ";
@@ -392,19 +395,36 @@ else if (choice == "6") {
     }
 
     // Display the department hierarchy
-    else if (choice == "8") {
+    else if (choice == "11") {
         cout << "\nDepartment Hierarchy:" << endl;
         departmentTree.printHierarchy();
     }
 
     // Display departments in preorder traversal
-    else if (choice == "9") {
+    else if (choice == "12") {
         cout << "\nPreorder Traversal:" << endl;
         departmentTree.printPreorder();
     }
+    
+    // Display departments in postorder traversal
+    else if (choice == "13") {
+        cout << "\nPostorder Traversal:" << endl;
+        departmentTree.printPostorder();
+    }
 
-
-        // Handle invalid menu input
+    // Display departments in level-order traversal
+    else if (choice == "14") {
+        cout << "\nLevel-order Traversal:" << endl;
+        departmentTree.printLevelOrder();
+    }
+    
+    // Display department statistics
+    else if (choice == "15") {
+        cout << "\nDepartment Statistics:" << endl;
+        departmentTree.printStatistics();
+    }
+    
+    // Handle invalid menu input
         else
         {
             cout << "Error: Invalid menu choice." << endl;
