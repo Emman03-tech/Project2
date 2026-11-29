@@ -269,3 +269,59 @@ void DepartmentTree::printLevelOrder() const
         }
     }
 }
+
+void DepartmentTree::statsHelper(DepartmentNode* node, int& total, int& leaves, int& height) const
+{
+    // Returns if the current node is null
+    if (node == nullptr)
+    {
+        return;
+    }
+
+    // Increments the total department count
+    total++;
+
+    // Checks if the current node is a leaf department
+    if (node->children.empty())
+    {
+        leaves++;
+    }
+
+    // Updates the height of the hierarchy
+    if (node->depth > height)
+    {
+        height = node->depth;
+    }
+
+    // Recursively calculates statistics for each child department
+    for (DepartmentNode* child : node->children)
+    {
+        statsHelper(child, total, leaves, height);
+    }
+}
+
+// Prints statistics about the department hierarchy
+void DepartmentTree::printStatistics() const
+{
+    // Returns if the tree is empty
+    if (root == nullptr)
+    {
+        std::cout << "No departments are loaded.\n";
+        std::cout << "Total departments: 0\n";
+        std::cout << "Leaf departments: 0\n";
+        std::cout << "Tree height: N/A\n";
+        return;
+    }
+
+    int total = 0;
+    int leaves = 0;
+    int height = 0;
+
+    // Calculates statistics about the department hierarchy
+    statsHelper(root, total, leaves, height);
+
+    // Prints the statistics
+    std::cout << "Total departments: " << total << '\n';
+    std::cout << "Leaf departments: " << leaves << '\n';
+    std::cout << "Tree height: " << height << '\n';
+}

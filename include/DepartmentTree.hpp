@@ -42,6 +42,9 @@ private:
     // Prints a department node and its children in postorder
     void printPostorderHelper(DepartmentNode* node) const;
 
+    // Recursively calculates statistics about the department hierarchy
+    void statsHelper(DepartmentNode* node, int& total, int& leaves, int& height) const;
+
     // Pointer to the root department
     DepartmentNode* root = nullptr;
 public:
@@ -62,6 +65,9 @@ public:
 
     // Prints the department hierarchy in level-order (breadth-first) order
     void printLevelOrder() const;
+
+    // Prints statistics about the department hierarchy
+    void printStatistics() const;
 
     // Prints information about a department by its name
     void printDepartmentInfo(const std::string& name) const;
