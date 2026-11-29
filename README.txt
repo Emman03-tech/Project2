@@ -61,8 +61,8 @@ using Breadth First Search (BFS). The campus graph uses an adjancency list to st
 
 
 -- DepartmentTree.cpp : The tree represents the academic department hierarchy using a General
-tree. Includes adding departments, searching for departments, displaying the hierarchy and performing
-preorder traversal.
+tree. Includes adding departments, searching for departments, displaying the hierarchy, performing
+preorder traversal, postorder, level-order (using a queue), and department statistics.
 
 
 Input Files:
@@ -89,7 +89,7 @@ Optional Data Directory:
 command-line argument for testing purposes.
 
 -- Example:
-.\campus.exe testdata/case1
+./campus testdata/tree_root_only
 
 -- This allows the program to run using another set of input
 files without changing the source code.
@@ -100,17 +100,22 @@ Final Menu Options:
 
 1. View all facilities
 2. Search facility by ID
-3. View campus graph
-4. Display graph counts and degrees
-5. Find reachable buildings (BFS)
-6. Add department
-7. Search department
-8. Display department hierarchy
-9. Run preorder traversal
-10. Search facility by name
-11. Search facility by category
-12. Facility Category Report
-18. Exit 
+3. Search facility by name
+4. Search facility by category
+5. View campus graph
+6. Display graph counts and degrees
+7. Find reachable buildings (BFS)
+8. Find shortest path (BFS)
+9. Add department
+10. Search department
+11. Display department hierarchy
+12. Run preorder traversal
+13. Run postorder traversal
+14. Run level-order traversal
+15. Department statistics
+16. Facility category report
+17. Graph connectivity report
+0. Exit 
 
 
 

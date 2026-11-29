@@ -1,4 +1,4 @@
-Milestone 1 - Design Document 
+Final - Design Document 
 
 Project Overview
 
@@ -144,8 +144,14 @@ parent because the parent stores pointers to those children. This prevents
 dynamically allocated nodes from being left in memory. After cleanup, the 
 root pointer is set to nullptr.
 
+-- The Postorder traversal visits all the children of a node before visiting 
+the node itself. It uses recursion to go through the entire tree, so the root 
+is printed last.
 
+-- The Level-order traversal uses a std::queue to visit departments one level 
+at a time. It adds child nodes to the back of the queue, processes the node 
+at the front, and removes it after processing.
 
-
-
-
+-- The statistics function uses recursion to count all the nodes in the tree, 
+count how many nodes have no children (leaves), and find the tree's height by 
+tracking the maximum depth. If the tree is empty, it displays 0 / 0 / N/A.
