@@ -45,3 +45,24 @@ Member C: Boluwatife Elijah Okusanya
 -> Hierarchy display with indentation
 -> Preorder traversal
 -> Destructor (frees all tree nodes)
+-> Postorder traversal
+-> Level-order traversal using a queue
+-> Department statistics (total, leaves, height)
+-> Menu options 9-15
+-> Fixed the build error, renamed Data to data, and renumbered the menu to the Final spec
+-> Tested menu 9-15
+
+
+-- In this project, I was tasked to create a general tree for the department hierarchy, 
+with add, search, the three traversals, and statistics. I also reviewed my teammates' code 
+and found that HashTable.cpp had a colon instead of a semicolon, CategoryCounts broke the build, 
+the Data folder didn't match data/, and menu option 8 was unreachable. In my own code the first 
+version of my insert had no empty-tree check, the first department got rejected as "Unknown parent: 
+NONE", so the tree could never get a root. I fixed it by making the first department inserted into an empty tree become the root.
+
+Code Review (Member C reviewing Member A's FacilityDatabase and HashTable)
+-- Found that line 5 of HashTable.cpp said "using namespace std:" with a colon 
+instead of a semicolon, which would stop the program from compiling.
+-- Found that line 356 of FacilityDatabase.cpp used "CategoryCounts" with a capital C, 
+but the variable is named categoryCounts. This caused the build to fail. I fixed it by 
+changing the capital C to a lowercase c.
