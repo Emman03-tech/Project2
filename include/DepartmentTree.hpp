@@ -60,6 +60,9 @@ public:
     // Prints the department hierarchy in postorder order
     void printPostorder() const;
 
+    // Prints the department hierarchy in level-order (breadth-first) order
+    void printLevelOrder() const;
+
     // Prints information about a department by its name
     void printDepartmentInfo(const std::string& name) const;
 

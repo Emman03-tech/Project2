@@ -6,6 +6,7 @@
 #include <cctype>
 #include <string>
 #include <iostream>
+#include <queue>
 
 
 // Converts a string to lowercase
@@ -235,4 +236,36 @@ void DepartmentTree::printPostorder() const
     }
 
     printPostorderHelper(root);
+}
+
+// Prints the department hierarchy in level-order (breadth-first) order
+void DepartmentTree::printLevelOrder() const
+{
+    // Returns if the tree is empty
+    if (root == nullptr)
+    {
+        std::cout << "No departments are loaded.\n";
+        return;
+    }
+
+    // Creates a queue for level-order traversal
+    std::queue<DepartmentNode*> nodeQueue;
+    nodeQueue.push(root);
+
+    // Processes each department node in the queue
+    while (!nodeQueue.empty())
+    {
+        // Gets the next department node from the queue
+        DepartmentNode* node = nodeQueue.front();
+        nodeQueue.pop();
+
+        // Prints the current department
+        std::cout << node->name << '\n';
+
+        // Adds each child department to the queue
+        for (DepartmentNode* child : node->children)
+        {
+        nodeQueue.push(child);
+        }
+    }
 }
