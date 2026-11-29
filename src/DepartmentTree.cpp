@@ -180,7 +180,6 @@ void DepartmentTree::printPreorder() const
     }
 
     printPreorderHelper(root);
-
 }
 
 // Prints information about a department by its name
@@ -204,4 +203,36 @@ void DepartmentTree::printDepartmentInfo(const std::string& name) const
     }
     std::cout << "Children: " << node->children.size() << '\n';
     std::cout << "Depth: " << node->depth << '\n';
+}
+
+// Recursively prints a department node and its children in postorder
+void DepartmentTree::printPostorderHelper(DepartmentNode* node) const
+{
+    // Returns if the current node is null
+    if (node == nullptr)
+    {
+        return;
+    }
+
+    // Recursively prints each child department
+    for (DepartmentNode* child : node->children)
+    {
+        printPostorderHelper(child);
+    }
+   
+    // Prints the current department
+    std::cout << node->name << '\n';
+}
+
+// Prints the department hierarchy in postorder
+void DepartmentTree::printPostorder() const
+{
+    // Returns if the tree is empty
+    if (root == nullptr)
+    {
+        std::cout << "No departments are loaded.\n";
+        return;
+    }
+
+    printPostorderHelper(root);
 }

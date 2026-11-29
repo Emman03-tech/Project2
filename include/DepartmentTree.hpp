@@ -39,6 +39,9 @@ private:
     // Prints a department node and its children in preorder
     void printPreorderHelper(DepartmentNode* node) const;
     
+    // Prints a department node and its children in postorder
+    void printPostorderHelper(DepartmentNode* node) const;
+
     // Pointer to the root department
     DepartmentNode* root = nullptr;
 public:
@@ -53,6 +56,9 @@ public:
 
     // Prints the department hierarchy in preorder order
     void printPreorder() const;
+
+    // Prints the department hierarchy in postorder order
+    void printPostorder() const;
 
     // Prints information about a department by its name
     void printDepartmentInfo(const std::string& name) const;
