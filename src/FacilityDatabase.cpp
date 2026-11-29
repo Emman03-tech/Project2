@@ -353,7 +353,7 @@ void FacilityDatabase::displayCategoryReport() const
     for (size_t i = 0; i < categoryNames.size(); i++)
     {
         double percentage =
-            (static_cast<double>(CategoryCounts[i]) / totalFacilities) * 100.0;
+            (static_cast<double>(categoryCounts[i]) / totalFacilities) * 100.0;
 
         cout << left << setw(30) << categoryNames[i]
              << setw(10) << categoryCounts[i]
