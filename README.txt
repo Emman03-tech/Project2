@@ -53,12 +53,13 @@ the number of facilities in each category, and displays their percentages to one
 -- HashTable.cpp : Uses facility ID as keys and facility positions as values. Uses custom hash strings
 function and seperate chaining with buckets to handle collisions. Hash function uses the formula : hash = (hash * 31 + character) % capacity
 Seperate chaining allows multiple facility records to be stored in the same bucket. A collision is counted
-when a new facility ID is successfully inserted into a bucket that already contains an entry.
+when a new facility ID is successfully inserted into a bucket that already contains an entry. Default capacity of 17 buckets.
+Facility ID's are normalized to uppercase before hashing, inserting, and searching. 
 
 -- CampusGraph.cpp : Campus Graph represents buildings as vertices and direct walkways as 
 undirected edges. Displays building connectiosn, calculating graph counts and degrees, and
 using Breadth First Search (BFS). The campus graph uses an adjancency list to store neighboring buildings.
-
+Graph also implements shortest-path navigation using BFS with parent tracking and a connectivity report.
 
 -- DepartmentTree.cpp : The tree represents the academic department hierarchy using a General
 tree. Includes adding departments, searching for departments, displaying the hierarchy, performing
@@ -115,7 +116,7 @@ Final Menu Options:
 15. Department statistics
 16. Facility category report
 17. Graph connectivity report
-0. Exit 
+18. Exit 
 
 
 

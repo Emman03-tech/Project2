@@ -129,7 +129,7 @@ int main(int argc, char *argv[])
     // Display the results
     cout << "connections.txt: " << connectionsAccepted << " accepted, " << connectionsRejected << " rejected" << endl;
 
-    // Read the remaining files (validation will be added later)
+    // Load and validate the remaining campus data files 
 
     // Load and validate the facility records
     facilityDB.loadFromFile(dataDir + "/facilities.txt", validBuildings);

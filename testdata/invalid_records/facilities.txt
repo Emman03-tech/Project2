@@ -1,0 +1,7 @@
+F001|Valid|Library|Library
+f001|Duplicate|Library|Library
+F002|Unknown|Missing|Library
+F003||Library|Library
+F004|Too few|Library
+F005|Too many|Library|Library|Extra
+F006|Empty category|Library|

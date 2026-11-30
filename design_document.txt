@@ -25,6 +25,9 @@ organized and make components easier to develop and test
  -- The facility category report uses two vectors to store category names and their corresponding facility counts. Both vectors use the same
  index to associate each category with its counts. Function iterates through all accepted facilities and compares each category against 
  previously identified categories.  
+-- If a matching category exists, its count is incremented. Otherwise, category is added to the vectors with an initial count of one. 
+-- Percentage calculating formula : Percentage = (Category Count / Total facilities) * 100
+-- Percentages are displayed to one decimal place. If no facilities exist, the program displays a total of zero without performing division.
 
 
 
@@ -40,6 +43,8 @@ organized and make components easier to develop and test
  -- Duplicate ID's are rejectedm which preserves the first accepted facility record. A collision
  is conted when an accepted insertion enters a bucket that already
  contains an entry. Hash table reports its capacity, total number of entries and collision count.
+ -- Hash table has an initial capacity of 17 buckets. Seperating chaining was selected because each bucket can store 
+ multiple entries and grow. 
 
  
 

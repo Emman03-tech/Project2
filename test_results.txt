@@ -119,6 +119,178 @@ Physics
 
 Exiting program...
 
+========== Facility Name searching TESTS (Emmanuel Ramirez) ==========
+
+Test A16 – Multiple Matching Facility Names
+Menu Option: 3
+Input: Room 101
+Expected Result: Two matching facilities displayed in their original file order.
+Actual Result: F005 and F007 were displayed in their original file order. Total matches: 2.
+Status: PASS
+---
+Test A17 – Case-Insensitive Name Search
+Menu Option: 3
+Input: room 101
+Expected Result: Two matching facilities regardless of capitalization.
+Actual Result: F005 and F007 were displayed successfully. Total matches: 2.
+Status: PASS
+---
+Test A18 – Name Search With Surrounding Whitespace
+Menu Option: 3
+Input: Room 101 with leading and trailing spaces.
+Expected Result: Surrounding whitespace is ignored and two matches are displayed.
+Actual Result: Surrounding whitespace was removed successfully. F005 and F007 were displayed. Total matches: 2.
+Status: PASS
+---
+Test A19 – Single Matching Facility
+Menu Option: 3
+Input: Computer Lab A
+Expected Result: Facility F004 is displayed with a total of 1 match.
+Actual Result: F004 | Computer Lab A | Science Building | Computer Lab was displayed. Total matches: 1.
+Status: PASS
+---
+Test A20 – Nonexistent Facility Name
+Menu Option: 3
+Input: Fake Facility
+Expected Result: No matching facilities found and a total of 0 matches.
+Actual Result: "No matching facilities found" was displayed. Total matches: 0.
+Status: PASS
+---
+Test A21 – Partial Facility Name
+Menu Option: 3
+Input: Room
+Expected Result: No matches because a complete facility name is required.
+Actual Result: "No matching facilities found" was displayed. Total matches: 0.
+Status: PASS
+---
+Test A22 – Empty Facility Name
+Menu Option: 3
+Input: Press Enter without entering a name.
+Expected Result: An error message is displayed and the program returns to the main menu.
+Actual Result: "Error: Facility name cannot be empty." was displayed. The program returned to the main menu successfully.
+Status: PASS
+
+
+========== Facility Category TESTS (Emmanuel Ramirez) ==========
+Test A23 – Valid Category Search
+Menu Option: 4
+Input: Computer Lab
+Expected Result: Facilities F004 and F006 are displayed with a total of 2 matches.
+Actual Result: F004 and F006 were displayed. Total matches: 2.
+Status: PASS
+---
+Test A24 – Case-Insensitive Category Search
+Menu Option: 4
+Input: computer lab
+Expected Result: Two matching facilities displayed regardless of capitalization.
+Actual Result: F004 and F006 were displayed successfully. Total matches: 2.
+Status: PASS
+---
+Test A25 – Category Search With Surrounding Whitespace
+Menu Option: 4
+Input: Computer Lab with leading and trailing spaces.
+Expected Result: Surrounding whitespace is ignored and two matching facilities are displayed.
+Actual Result: Surrounding whitespace was removed successfully. F004 and F006 were displayed. Total matches: 2.
+Status: PASS
+---
+Test A26 – Multiple Facilities in a Category
+Menu Option: 4
+Input: Classroom
+Expected Result: Three matching facilities displayed in their original file order.
+Actual Result: F005, F007, and F009 were displayed in their original file order. Total matches: 3.
+Status: PASS
+---
+Test A27 – Nonexistent Category
+Menu Option: 4
+Input: Fake Category
+Expected Result: No matching facilities found and a total of 0 matches.
+Actual Result: "No matching facilities found" was displayed. Total matches: 0.
+Status: PASS
+---
+Test A28 – Partial Category Name
+Menu Option: 4
+Input: Computer
+Expected Result: No matches because a complete category name is required.
+Actual Result: "No matching facilities found" was displayed. Total matches: 0.
+Status: PASS
+---
+Test A29 – Empty Category Input
+Menu Option: 4
+Input: Press Enter without entering a category.
+Expected Result: An error message is displayed and the program returns to the main menu.
+Actual Result: "Error: Facility category cannot be empty" was displayed. The program returned to the main menu successfully.
+Status: PASS
+
+========== Facility Category Report (Emmanuel Ramirez) ==========
+Test A30 – Category Report Using Original Dataset
+Input: ./campus
+Menu Option: 16
+Expected Result: Six unique categories containing a total of 10 facilities, with accurate percentages displayed to one decimal place.
+
+Actual Result:
+
+| Category | Count | Percentage |
+|---|---:|---:|
+| Library | 2 | 20.0% |
+| Tutoring Center | 1 | 10.0% |
+| Student Services Office | 1 | 10.0% |
+| Computer Lab | 2 | 20.0% |
+| Classroom | 3 | 30.0% |
+| Recreation | 1 | 10.0% |
+| Total | 10 | 100.0% |
+
+Status: PASS
+---
+Test A31 – Mixed Category Capitalization
+Input: ./campus testdata/mixed_categories
+Menu Option: 16
+Expected Result: Library, library, and LIBRARY are grouped into one category, preserving the spelling of the first accepted category.
+Actual Result:
+- Category: Library
+- Count: 3
+- Percentage: 100.0%
+- Total facilities: 3
+
+All three capitalization variations were successfully grouped into one category.
+Status: PASS
+---
+Test A32 – Empty Facility Database
+
+Input: ./campus testdata/empty_facilities
+Menu Option: 16
+Expected Result: A message indicating that no facilities exist, a total of zero facilities, and no division-by-zero error.
+Actual Result:
+- "No facilities are available"
+- "Total facilities: 0"
+
+The program returned to the main menu without crashing.
+Status: PASS
+---
+Test A33 – Single Facility Report
+
+Input: ./campus testdata/single_facility
+Menu Option: 16
+Expected Result: One category containing one facility with a percentage of 100.0%.
+Actual Result:
+- Category: Library
+- Count: 1
+- Percentage: 100.0%
+- Total facilities: 1
+
+Status: PASS
+---
+Test A34 – Multiple Facilities in the Same Category
+
+Input: ./campus testdata/same_category
+Menu Option: 16
+Expected Result: One category containing three facilities with a percentage of 100.0%.
+Actual Result:
+- Category: Library
+- Count: 3
+- Percentage: 100.0%
+- Total facilities: 3
+
+Status: PASS
 
 ========== DEPARTMENT TREE TESTS (Member C) ==========
 
@@ -205,3 +377,58 @@ Input: "99", "abc", blank
 Expected: Error: Invalid menu choice. (returns to menu)
 Actual: Error: Invalid menu choice. (returns to menu)
 Result: PASS
+
+Test: Hash Collision Without Duplicate (Milestone Feedback)
+Input: ./campus testdata/hash_collision_no_duplicate
+
+Expected Result: Both facility records are accepted, and one hash collision is recorded.
+Actual Result:
+Accepted records: 2
+Rejected records: 0
+Hash capacity: 17
+Hash entries: 2
+Collisions: 1
+Status: PASS
+
+
+
+**Milestone 1 Feedback – Corrections and Retesting**
+
+Test A12 – Default Data Directory
+Input: ./campus
+Expected Result: All four input files load automatically from the default data/ directory without requiring a command-line argument.
+Actual Result: Successfully loaded 7 buildings, 6 connections, 10 facilities, and 7 departments.
+Status: PASS
+---
+Test A13 – Facility Load Summary
+Input: ./campus
+Expected Result: The facility load summary is displayed only once during program initialization.
+Actual Result: The facility load summary was displayed once, reporting 10 accepted records, 0 rejected records,
+hash capacity 17, 10 entries, and 0 collisions.
+Status: PASS
+---
+Test A14 – Hash Collision Without Duplicate
+Input: ./campus testdata/hash_collision_no_duplicate
+Facility IDs: F000, F013
+Expected Result: Both facility records are accepted, and one collision is recorded.
+Actual Result:
+- Accepted: 2
+- Rejected: 0
+- Hash capacity: 17
+- Hash entries: 2
+- Collisions: 1
+Status: PASS
+---
+Test A15 – Hash Collision With Duplicate
+Input: ./campus testdata/hash_collision
+Facility IDs: F000, F013, f000
+Expected Result: Two facility records are accepted, the duplicate facility ID is rejected, and the collision count remains unchanged.
+Actual Result:
+- Accepted: 2
+- Rejected: 1
+- Hash capacity: 17
+- Hash entries: 2
+- Collisions: 1
+- Duplicate facility ID warning displayed.
+Status: PASS
+

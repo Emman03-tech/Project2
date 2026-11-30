@@ -213,7 +213,7 @@ void FacilityDatabase::searchByID(const string& id) const
 
     if(!isValidID(normalizedID))
     {
-        cout << "Invalid ID format."
+        cout << "Invalid ID format. "
              << "Use F followed by exactly 3 digits"
              << endl;
         return;

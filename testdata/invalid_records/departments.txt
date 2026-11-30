@@ -1,0 +1,8 @@
+University|NONE
+Science|University
+science|University
+Unknown|Missing
+|University
+Empty|
+Too few
+Too|Many|Fields

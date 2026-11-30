@@ -12,7 +12,7 @@ Member A: Emmanuel Ramirez
 -> Search by facility name using linear search
 -> Facility category using linear search
 -> Facility category reporting using vectors to group categories & calculate facility records
--> Tested menu 1,2,10,11,12
+-> Tested menu 1,2,3, 10,11,12
 
 
 -- In this project, I developed the facility database, implemented a custom hash table using seperate chaining,
